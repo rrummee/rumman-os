@@ -1,0 +1,382 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#0b1120;
+  color:white;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  background:#111827;
+  overflow:hidden;
+  padding-bottom:100px;
+}
+
+/* =======================
+   Cover
+======================= */
+
+.cover{
+  width:100%;
+  height:230px;
+  overflow:hidden;
+  border-radius:0 0 35px 35px;
+}
+
+.cover img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* =======================
+   Profile
+======================= */
+
+.profile-section{
+  margin-top:-70px;
+  text-align:center;
+  position:relative;
+  z-index:5;
+  padding:0 20px;
+}
+
+.profile-pic{
+  width:130px;
+  height:130px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid #111827;
+  box-shadow:0 15px 40px rgba(0,0,0,.45);
+}
+
+.profile-section h1{
+  margin-top:18px;
+  font-size:36px;
+  font-weight:700;
+}
+
+.version{
+  color:#60a5fa;
+  font-weight:600;
+  margin-top:6px;
+}
+
+.subtitle{
+  color:#b8c0d4;
+  margin-top:10px;
+  margin-bottom:25px;
+}
+
+/* =======================
+   Welcome
+======================= */
+
+.welcome{
+  width:90%;
+  margin:20px auto 30px;
+  background:#1f2937;
+  border-radius:22px;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.30);
+}
+
+.welcome h2{
+  margin-bottom:10px;
+}
+
+.welcome p{
+  color:#cbd5e1;
+}
+
+/* =======================
+   Dashboard
+======================= */
+
+.grid{
+  padding:20px;
+}
+
+.card{
+  background:#1f2937;
+  border-radius:22px;
+  padding:24px;
+  margin-bottom:18px;
+  text-align:center;
+  border:1px solid #334155;
+  transition:.25s;
+  cursor:pointer;
+  box-shadow:0 8px 18px rgba(0,0,0,.25);
+}
+
+.card:hover{
+  transform:translateY(-6px);
+  background:#263244;
+}
+
+.emoji{
+  font-size:38px;
+  margin-bottom:10px;
+}
+
+.card h3{
+  font-size:24px;
+  margin-bottom:8px;
+}
+
+.card p{
+  color:#cbd5e1;
+  line-height:1.6;
+}
+
+/* =======================
+   Bottom Navigation
+======================= */
+
+.bottom-nav{
+  position:fixed;
+  bottom:15px;
+  left:50%;
+  transform:translateX(-50%);
+  width:min(430px,calc(100% - 30px));
+
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+
+  padding:16px;
+
+  background:#1e293b;
+
+  border-radius:24px;
+
+  border:1px solid #334155;
+
+  box-shadow:0 15px 35px rgba(0,0,0,.40);
+}
+
+.bottom-nav button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.bottom-nav button:hover{
+  transform:scale(1.25);
+}
+/* ===========================
+   TODAY
+=========================== */
+
+.today-card{
+    margin:20px;
+    padding:22px;
+    background:#1f2937;
+    border-radius:22px;
+    border:1px solid #334155;
+}
+
+.today-card h2{
+    margin-bottom:20px;
+}
+
+.today-section{
+    margin-top:20px;
+}
+
+.today-section h3{
+    margin-bottom:12px;
+    color:#60a5fa;
+}
+
+.today-section textarea{
+    width:100%;
+    background:#111827;
+    color:white;
+    border:1px solid #334155;
+    border-radius:12px;
+    padding:12px;
+    resize:vertical;
+    font-size:15px;
+}
+
+.today-section label{
+    display:block;
+    margin:12px 0;
+    cursor:pointer;
+}
+
+.today-section input{
+    margin-right:10px;
+}
+.task-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:12px 0;
+}
+
+.task-row label{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:1;
+}
+
+.delete-btn{
+    background:none;
+    border:none;
+    cursor:pointer;
+    font-size:18px;
+}
+
+.add-task{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+
+.add-task input{
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #334155;
+    background:#111827;
+    color:white;
+}
+
+.add-task button{
+    padding:10px 18px;
+    border:none;
+    border-radius:10px;
+    background:#3b82f6;
+    color:white;
+    cursor:pointer;
+}
+/* =======================================
+   PAGE LAYOUT
+======================================= */
+
+.page{
+    max-width:430px;
+    margin:auto;
+    min-height:100vh;
+    background:#111827;
+    color:white;
+    padding:25px;
+}
+
+.page-header{
+    margin-bottom:30px;
+}
+
+.back-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    margin-bottom:20px;
+
+    font-size:15px;
+
+}
+
+.back-btn:hover{
+
+    background:#1d4ed8;
+
+}
+
+.page-content{
+
+    background:#1f2937;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    border:1px solid #334155;
+
+}
+/* ===========================
+   HEALTH PAGE
+=========================== */
+
+.health-item{
+    margin-bottom:25px;
+}
+
+.health-item h3{
+    margin-bottom:10px;
+    color:#60a5fa;
+}
+
+.health-input{
+
+    width:100%;
+
+    padding:14px;
+
+    border-radius:12px;
+
+    border:1px solid #334155;
+
+    background:#111827;
+
+    color:white;
+
+    font-size:17px;
+
+}
+/* ==========================
+   INFO CARD
+========================== */
+
+.info-card{
+
+    margin-bottom:22px;
+
+}
+
+.info-card h3{
+
+    color:#60a5fa;
+
+    margin-bottom:10px;
+
+}
+/* ===================================
+   ACTIVE NAVIGATION
+=================================== */
+
+.active-nav{
+
+    background:#2563eb !important;
+
+    width:48px;
+
+    height:48px;
+
+    border-radius:50%;
+
+}
