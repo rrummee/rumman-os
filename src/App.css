@@ -183,3 +183,152 @@
   margin:0;
   color:#94a3b8;
 }
+/* ===================================
+   DASHBOARD TILE V3
+=================================== */
+
+.dashboard-tile{
+
+    background:#182332;
+
+    border:1px solid #2b3647;
+
+    border-radius:22px;
+
+    padding:20px;
+
+    transition:.25s;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.dashboard-tile:hover{
+
+    transform:translateY(-4px);
+
+    border-color:#31d4ff;
+
+    box-shadow:0 14px 30px rgba(0,0,0,.35);
+
+}
+
+.tile-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+}
+
+.tile-icon-wrapper{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+}
+
+.tile-header h3{
+
+    margin:0;
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+}
+
+.tile-subtitle{
+
+    margin-top:4px;
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+}
+
+.tile-value{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+.tile-details{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.tile-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    color:#cbd5e1;
+
+    font-size:14px;
+
+}
+
+.tile-row strong{
+
+    color:white;
+
+}
+
+.tile-status{
+
+    margin-top:auto;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:white;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.status-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+}

@@ -1,14 +1,15 @@
 import { useNavigate } from "react-router-dom";
+import colors from "../styles/colors";
 
 function DashboardTile({
-  icon,
+  icon: Icon,
   title,
   value,
   subtitle,
   details = [],
   status,
-  statusColor = "#2ecc71",
-  accent = "#4fd1ff",
+  statusColor = colors.success,
+  accent = colors.primary,
   link,
 }) {
   const navigate = useNavigate();
@@ -18,19 +19,35 @@ function DashboardTile({
       className="dashboard-tile"
       onClick={() => link && navigate(link)}
       style={{
-        borderTop: `3px solid ${accent}`,
+        borderTop: `4px solid ${accent}`,
         cursor: link ? "pointer" : "default",
       }}
     >
       <div className="tile-header">
-        <span
-          className="tile-icon"
-          style={{ color: accent }}
-        >
-          {icon}
-        </span>
 
-        <h3>{title}</h3>
+        <div
+          className="tile-icon-wrapper"
+          style={{
+            background: `${accent}20`,
+          }}
+        >
+          <Icon
+            size={24}
+            color={accent}
+            strokeWidth={2.2}
+          />
+        </div>
+
+        <div>
+          <h3>{title}</h3>
+
+          {subtitle && (
+            <p className="tile-subtitle">
+              {subtitle}
+            </p>
+          )}
+        </div>
+
       </div>
 
       {value && (
@@ -39,14 +56,9 @@ function DashboardTile({
         </div>
       )}
 
-      {subtitle && (
-        <div className="tile-subtitle">
-          {subtitle}
-        </div>
-      )}
-
       {details.length > 0 && (
         <div className="tile-details">
+
           {details.map((item, index) => (
             <div
               key={index}
@@ -54,24 +66,28 @@ function DashboardTile({
             >
               <span>{item.label}</span>
 
-              <span>{item.value}</span>
+              <strong>{item.value}</strong>
             </div>
           ))}
+
         </div>
       )}
 
       {status && (
         <div className="tile-status">
+
           <span
             className="status-dot"
             style={{
               background: statusColor,
             }}
-          ></span>
+          />
 
           <span>{status}</span>
+
         </div>
       )}
+
     </div>
   );
 }
