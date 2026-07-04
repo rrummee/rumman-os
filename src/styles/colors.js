@@ -1,26 +1,39 @@
 const colors = {
-  background: "#0F172A",
-  surface: "#182332",
-  surfaceLight: "#1F2937",
 
-  border: "#2B3647",
+  primary:"#31D4FF",
 
-  primary: "#31D4FF",
-  secondary: "#60A5FA",
+  secondary:"#8B5CF6",
 
-  success: "#22C55E",
-  warning: "#F59E0B",
-  danger: "#EF4444",
+  success:"#22C55E",
 
-  text: "#FFFFFF",
-  textSecondary: "#94A3B8",
+  warning:"#F59E0B",
 
-  health: "#FF5C8A",
-  ccny: "#A855F7",
-  work: "#3B82F6",
-  adventure: "#22C55E",
-  usa: "#F97316",
-  settings: "#9CA3AF",
+  danger:"#EF4444",
+
+  health:"#EF4444",
+
+  ccny:"#3B82F6",
+
+  work:"#F59E0B",
+
+  adventure:"#22C55E",
+
+  usa:"#8B5CF6",
+
+  settings:"#06B6D4",
+
+  background:"#0F172A",
+
+  surface:"#182332",
+
+  surface2:"#1D293A",
+
+  border:"#2B3647",
+
+  text:"#FFFFFF",
+
+  subtext:"#94A3B8",
+
 };
 
 export default colors;

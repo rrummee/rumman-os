@@ -1,95 +1,142 @@
-import { useNavigate } from "react-router-dom";
-import colors from "../styles/colors";
+import { Link } from "react-router-dom";
+import "./DashboardTile.css";
 
 function DashboardTile({
+
   icon: Icon,
+
   title,
-  value,
+
   subtitle,
+
+  value,
+
   details = [],
+
   status,
-  statusColor = colors.success,
-  accent = colors.primary,
+
+  accent,
+
   link,
+
 }) {
-  const navigate = useNavigate();
 
   return (
-    <div
+
+    <Link
+
+      to={link}
+
       className="dashboard-tile"
-      onClick={() => link && navigate(link)}
+
       style={{
+
+        textDecoration: "none",
+
+        color: "inherit",
+
         borderTop: `4px solid ${accent}`,
-        cursor: link ? "pointer" : "default",
+
       }}
+
     >
-      <div className="tile-header">
+
+      <div className="card-header">
 
         <div
+
           className="tile-icon-wrapper"
+
           style={{
-            background: `${accent}20`,
+
+            background: `${accent}15`,
+
+            border: `1px solid ${accent}40`,
+
           }}
+
         >
+
           <Icon
+
             size={24}
+
             color={accent}
+
             strokeWidth={2.2}
+
           />
+
         </div>
 
-        <div>
+        <div className="card-title">
+
           <h3>{title}</h3>
 
-          {subtitle && (
-            <p className="tile-subtitle">
-              {subtitle}
-            </p>
-          )}
+          <div className="tile-subtitle">
+
+            {subtitle}
+
+          </div>
+
         </div>
 
       </div>
 
-      {value && (
-        <div className="tile-value">
-          {value}
-        </div>
-      )}
+      <div className="tile-value">
 
-      {details.length > 0 && (
-        <div className="tile-details">
+        {value}
 
-          {details.map((item, index) => (
+      </div>
+
+      <div className="tile-details">
+
+        {
+
+          details.map(item => (
+
             <div
-              key={index}
+
+              key={item.label}
+
               className="tile-row"
+
             >
+
               <span>{item.label}</span>
 
               <strong>{item.value}</strong>
+
             </div>
-          ))}
 
-        </div>
-      )}
+          ))
 
-      {status && (
-        <div className="tile-status">
+        }
 
-          <span
-            className="status-dot"
-            style={{
-              background: statusColor,
-            }}
-          />
+      </div>
 
-          <span>{status}</span>
+      <div className="tile-status">
 
-        </div>
-      )}
+        <div
 
-    </div>
+          className="status-dot"
+
+          style={{
+
+            background: accent,
+
+          }}
+
+        />
+
+        <span>{status}</span>
+
+      </div>
+
+    </Link>
+
   );
+
 }
 
 export default DashboardTile;

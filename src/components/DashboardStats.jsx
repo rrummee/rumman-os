@@ -1,39 +1,173 @@
-import { useApp } from "../context/AppContext";
+import { Link } from "react-router-dom";
 
-function DashboardStats() {
+import "./DashboardTile.css";
 
-  const { tasks, health } = useApp();
+function DashboardTile({
 
-  const completed = tasks.filter(task => task.done).length;
+  icon: Icon,
+
+  title,
+
+  subtitle,
+
+  value,
+
+  details = [],
+
+  status,
+
+  accent,
+
+  link,
+
+}) {
 
   return (
 
-    <div className="stats-grid">
+    <Link
 
-      <div className="stat-card">
-        <h4>📋 Tasks</h4>
-        <h2>{completed}/{tasks.length}</h2>
+      to={link}
+
+      className="dashboard-tile fade-in"
+
+      style={{
+
+        textDecoration:"none",
+
+        color:accent,
+
+      }}
+
+    >
+
+      <div className="card-header">
+
+        <div
+
+          className="tile-icon-wrapper"
+
+          style={{
+
+            background:`${accent}18`,
+
+          }}
+
+        >
+
+          <Icon
+
+            size={28}
+
+            color={accent}
+
+          />
+
+        </div>
+
+        <div>
+
+          <h3>
+
+            {title}
+
+          </h3>
+
+          <div className="tile-subtitle">
+
+            {subtitle}
+
+          </div>
+
+        </div>
+
       </div>
 
-      <div className="stat-card">
-        <h4>⚖ Weight</h4>
-        <h2>{health.weight} kg</h2>
+      <div
+
+        className="tile-value"
+
+        style={{
+
+          color:"white",
+
+        }}
+
+      >
+
+        {value}
+
       </div>
 
-      <div className="stat-card">
-        <h4>💧 Water</h4>
-        <h2>{health.water} L</h2>
+      <div className="tile-details">
+
+        {
+
+          details.map(item=>(
+
+            <div
+
+              key={item.label}
+
+              className="tile-row"
+
+            >
+
+              <span>
+
+                {item.label}
+
+              </span>
+
+              <strong>
+
+                {item.value}
+
+              </strong>
+
+            </div>
+
+          ))
+
+        }
+
       </div>
 
-      <div className="stat-card">
-        <h4>🏋 Workout</h4>
-        <h2>{health.workout}</h2>
+      <div className="tile-status">
+
+        <div
+
+          className="status-dot"
+
+          style={{
+
+            background:accent,
+
+            color:accent,
+
+          }}
+
+        />
+
+        <span
+
+          style={{
+
+            color:"white",
+
+          }}
+
+        >
+
+          {status}
+
+        </span>
+
       </div>
 
-    </div>
+    </Link>
 
   );
 
 }
 
-export default DashboardStats;
+export default DashboardTile;

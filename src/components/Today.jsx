@@ -1,133 +1,144 @@
+import "./Today.css";
+
+import { Plus, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useApp } from "../context/AppContext";
 
 function Today() {
 
   const {
+
     tasks,
-    setTasks,
-    notes,
-    setNotes,
+
+    toggleTask,
+
+    addTask,
+
   } = useApp();
 
-  const [newTask, setNewTask] = useState("");
+  const [text,setText] = useState("");
 
-  function toggleTask(id) {
+  const completed = tasks.filter(
 
-    setTasks(
-      tasks.map((task) =>
-        task.id === id
-          ? { ...task, done: !task.done }
-          : task
-      )
-    );
+    task => task.completed
 
-  }
+  ).length;
 
-  function deleteTask(id) {
+  const progress = Math.round(
 
-    setTasks(
-      tasks.filter((task) => task.id !== id)
-    );
+    (completed/(tasks.length||1))*100
 
-  }
+  );
 
-  function addTask() {
+  function submit(e){
 
-    if (newTask.trim() === "") return;
+    e.preventDefault();
 
-    setTasks([
-      ...tasks,
-      {
-        id: Date.now(),
-        text: newTask,
-        done: false,
-      },
-    ]);
+    if(!text.trim()) return;
 
-    setNewTask("");
+    addTask(text);
+
+    setText("");
 
   }
 
-  return (
+  return(
 
-    <div className="today-card">
+    <section className="today-card">
 
-      <h2>📌 Today</h2>
+      <div className="today-header">
 
-      <div className="today-section">
+        <div>
 
-        <h3>📝 Quick Notes</h3>
+          <h2>
 
-        <textarea
-          rows="5"
-          placeholder="Write today's notes..."
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-        />
+            Today's Mission
 
-      </div>
+          </h2>
 
-      <div className="today-section">
+          <span>
 
-        <h3>✅ Today's Tasks</h3>
+            {completed}/{tasks.length} Completed
 
-        {tasks.map((task) => (
+          </span>
 
-          <div
-            key={task.id}
-            className="task-row"
-          >
+        </div>
 
-            <label>
+        <div className="today-progress">
 
-              <input
-                type="checkbox"
-                checked={task.done}
-                onChange={() => toggleTask(task.id)}
-              />
+          <CheckCircle2 size={18}/>
 
-              <span
-                style={{
-                  textDecoration: task.done
-                    ? "line-through"
-                    : "none",
-                }}
-              >
-                {task.text}
-              </span>
-
-            </label>
-
-            <button
-              className="delete-btn"
-              onClick={() => deleteTask(task.id)}
-            >
-              ❌
-            </button>
-
-          </div>
-
-        ))}
-
-        <div className="add-task">
-
-          <input
-            type="text"
-            placeholder="New task..."
-            value={newTask}
-            onChange={(e) => setNewTask(e.target.value)}
-          />
-
-          <button onClick={addTask}>
-            Add
-          </button>
+          {progress}%
 
         </div>
 
       </div>
 
-    </div>
+      <form
+
+        className="today-add"
+
+        onSubmit={submit}
+
+      >
+
+        <input
+
+          value={text}
+
+          onChange={e=>setText(e.target.value)}
+
+          placeholder="Add today's mission..."
+
+        />
+
+        <button type="submit">
+
+          <Plus size={18}/>
+
+        </button>
+
+      </form>
+
+      <div className="today-list">
+
+        {
+
+          tasks.map(task=>(
+
+            <label
+
+              key={task.id}
+
+              className={`today-task ${task.completed?"completed":""}`}
+
+            >
+
+              <input
+
+                type="checkbox"
+
+                checked={task.completed}
+
+                onChange={()=>toggleTask(task.id)}
+
+              />
+
+              <span>
+
+                {task.text}
+
+              </span>
+
+            </label>
+
+          ))
+
+        }
+
+      </div>
+
+    </section>
 
   );
 

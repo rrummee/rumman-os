@@ -1,47 +1,59 @@
-import { useNavigate } from "react-router-dom";
+import "./DashboardTile.css";
 
 function Card({
-  emoji,
   title,
-  text,
-  link,
+  value,
+  accent = "#31D4FF",
+  children,
 }) {
-
-  const navigate = useNavigate();
-
   return (
-
-    <div
-      className="card"
-      onClick={() => navigate(link)}
+    <section
+      className="dashboard-tile"
+      style={{
+        borderTop: `4px solid ${accent}`,
+      }}
     >
+      <div className="card-header">
+        <div
+          className="tile-icon-wrapper"
+          style={{
+            background: `${accent}15`,
+            border: `1px solid ${accent}35`,
+          }}
+        >
+          <div
+            style={{
+              width: 14,
+              height: 14,
+              borderRadius: "50%",
+              background: accent,
+              boxShadow: `0 0 18px ${accent}`,
+            }}
+          />
+        </div>
 
-      <div className="emoji">
-        {emoji}
+        <div className="card-title">
+
+          <h3>{title}</h3>
+
+        </div>
+
       </div>
 
-      <h3>{title}</h3>
+      <div className="tile-value">
 
-      {Array.isArray(text) ? (
+        {value}
 
-        text.map((line, index) => (
+      </div>
 
-          <p key={index}>
-            {line}
-          </p>
+      <div className="tile-details">
 
-        ))
+        {children}
 
-      ) : (
+      </div>
 
-        <p>{text}</p>
-
-      )}
-
-    </div>
-
+    </section>
   );
-
 }
 
 export default Card;

@@ -1,54 +1,124 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import "./BottomNav.css";
 
-function BottomNav() {
+import { NavLink } from "react-router-dom";
 
-  const navigate = useNavigate();
-  const location = useLocation();
+import {
+  House,
+  Heart,
+  GraduationCap,
+  BriefcaseBusiness,
+  Mountain,
+  Flag,
+  Settings,
+} from "lucide-react";
 
-  function isActive(path) {
-    return location.pathname === path;
-  }
+const items = [
 
-  return (
+  {
+    label:"Home",
+    to:"/",
+    icon:House,
+  },
 
-    <div className="bottom-nav">
+  {
+    label:"Health",
+    to:"/health",
+    icon:Heart,
+  },
 
-      <button
-        className={isActive("/") ? "active-nav" : ""}
-        onClick={() => navigate("/")}
-      >
-        🏠
-      </button>
+  {
+    label:"CCNY",
+    to:"/ccny",
+    icon:GraduationCap,
+  },
 
-      <button
-        className={isActive("/health") ? "active-nav" : ""}
-        onClick={() => navigate("/health")}
-      >
-        ❤️
-      </button>
+  {
+    label:"Work",
+    to:"/work",
+    icon:BriefcaseBusiness,
+  },
 
-      <button
-        className={isActive("/ccny") ? "active-nav" : ""}
-        onClick={() => navigate("/ccny")}
-      >
-        🎓
-      </button>
+  {
+    label:"Adventure",
+    to:"/adventure",
+    icon:Mountain,
+  },
 
-      <button
-        className={isActive("/work") ? "active-nav" : ""}
-        onClick={() => navigate("/work")}
-      >
-        💼
-      </button>
+  {
+    label:"USA",
+    to:"/usa",
+    icon:Flag,
+  },
 
-      <button
-        className={isActive("/settings") ? "active-nav" : ""}
-        onClick={() => navigate("/settings")}
-      >
-        ⚙️
-      </button>
+  {
+    label:"Settings",
+    to:"/settings",
+    icon:Settings,
+  },
 
-    </div>
+];
+
+function BottomNav(){
+
+  return(
+
+    <nav className="bottom-nav">
+
+      {
+
+        items.map(item=>{
+
+          const Icon=item.icon;
+
+          return(
+
+            <NavLink
+
+              key={item.label}
+
+              to={item.to}
+
+              end={item.to==="/"}
+
+              className={({isActive})=>
+
+                isActive
+
+                ?"nav-item active"
+
+                :"nav-item"
+
+              }
+
+            >
+
+              <div className="nav-icon">
+
+                <Icon
+
+                  size={22}
+
+                  strokeWidth={2.2}
+
+                />
+
+              </div>
+
+              <span>
+
+                {item.label}
+
+              </span>
+
+            </NavLink>
+
+          );
+
+        })
+
+      }
+
+    </nav>
 
   );
 

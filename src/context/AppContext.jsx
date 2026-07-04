@@ -1,122 +1,297 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import {
 
-const AppContext = createContext();
+  createContext,
 
-export function AppProvider({ children }) {
+  useContext,
 
-  // =========================
-  // HEALTH
-  // =========================
+  useEffect,
 
-  const [health, setHealth] = useState(() => {
+  useState,
 
-    const saved = localStorage.getItem("rummanHealth");
+} from "react";
 
-    if (saved) return JSON.parse(saved);
+const AppContext=createContext();
 
-    return {
-      weight: 82,
-      workout: "Push",
-      water: 3,
-    };
+const defaultHealth={
 
-  });
+  weight:82,
 
-  // =========================
-  // NOTES
-  // =========================
+  targetWeight:75,
 
-  const [notes, setNotes] = useState(() => {
-    return localStorage.getItem("rummanNotes") || "";
-  });
+  workout:"Push Day",
 
-  // =========================
-  // TASKS
-  // =========================
+  water:2.2,
 
-  const [tasks, setTasks] = useState(() => {
+  waterGoal:3,
 
-    const saved = localStorage.getItem("rummanTasks");
+  steps:8654,
 
-    if (saved) return JSON.parse(saved);
+};
 
-    return [
+const defaultCCNY={
+
+  status:"Accepted",
+
+  semester:"Fall 2026",
+
+  credits:12,
+
+  totalCredits:36,
+
+  gpa:"--",
+
+};
+
+const defaultAdventure={
+
+  nextTrip:"Delaware Water Gap",
+
+  budget:150,
+
+  campingNights:2,
+
+  totalHikes:4,
+
+};
+
+const defaultUSA={
+
+  city:"Secaucus",
+
+  state:"New Jersey",
+
+  visa:"F-2",
+
+  gym:true,
+
+};
+
+const defaultTasks=[
+
+  {
+
+    id:1,
+
+    text:"Gym",
+
+    completed:false,
+
+  },
+
+  {
+
+    id:2,
+
+    text:"Drink 3L Water",
+
+    completed:false,
+
+  },
+
+  {
+
+    id:3,
+
+    text:"Architecture Study",
+
+    completed:true,
+
+  },
+
+];
+
+function load(key,fallback){
+
+  try{
+
+    const value=localStorage.getItem(key);
+
+    return value
+
+      ?JSON.parse(value)
+
+      :fallback;
+
+  }
+
+  catch{
+
+    return fallback;
+
+  }
+
+}
+
+export function AppProvider({
+
+  children,
+
+}){
+
+  const[health,setHealth]=useState(
+
+    ()=>load("rumman-health",defaultHealth)
+
+  );
+
+  const[ccny,setCcny]=useState(
+
+    ()=>load("rumman-ccny",defaultCCNY)
+
+  );
+
+  const[adventure,setAdventure]=useState(
+
+    ()=>load("rumman-adventure",defaultAdventure)
+
+  );
+
+  const[usa,setUsa]=useState(
+
+    ()=>load("rumman-usa",defaultUSA)
+
+  );
+
+  const[tasks,setTasks]=useState(
+
+    ()=>load("rumman-tasks",defaultTasks)
+
+  );
+
+  function toggleTask(id){
+
+    setTasks(tasks=>
+
+      tasks.map(task=>
+
+        task.id===id
+
+          ?{
+
+              ...task,
+
+              completed:!task.completed,
+
+            }
+
+          :task
+
+      )
+
+    );
+
+  }
+
+  function addTask(text){
+
+    setTasks(tasks=>[
+
+      ...tasks,
+
       {
-        id: 1,
-        text: "Leg Day at LA Fitness",
-        done: false,
-      },
-      {
-        id: 2,
-        text: "Drink 3L Water",
-        done: false,
-      },
-      {
-        id: 3,
-        text: "Review CCNY",
-        done: false,
-      },
-      {
-        id: 4,
-        text: "Finish React Lesson",
-        done: false,
-      },
-    ];
 
-  });
+        id:Date.now(),
 
-  // =========================
-  // SAVE HEALTH
-  // =========================
+        text,
 
-  useEffect(() => {
+        completed:false,
+
+      },
+
+    ]);
+
+  }
+
+  useEffect(()=>{
 
     localStorage.setItem(
-      "rummanHealth",
+
+      "rumman-health",
+
       JSON.stringify(health)
+
     );
 
-  }, [health]);
+  },[health]);
 
-  // =========================
-  // SAVE NOTES
-  // =========================
-
-  useEffect(() => {
+  useEffect(()=>{
 
     localStorage.setItem(
-      "rummanNotes",
-      notes
+
+      "rumman-ccny",
+
+      JSON.stringify(ccny)
+
     );
 
-  }, [notes]);
+  },[ccny]);
 
-  // =========================
-  // SAVE TASKS
-  // =========================
-
-  useEffect(() => {
+  useEffect(()=>{
 
     localStorage.setItem(
-      "rummanTasks",
+
+      "rumman-adventure",
+
+      JSON.stringify(adventure)
+
+    );
+
+  },[adventure]);
+
+  useEffect(()=>{
+
+    localStorage.setItem(
+
+      "rumman-usa",
+
+      JSON.stringify(usa)
+
+    );
+
+  },[usa]);
+
+  useEffect(()=>{
+
+    localStorage.setItem(
+
+      "rumman-tasks",
+
       JSON.stringify(tasks)
+
     );
 
-  }, [tasks]);
+  },[tasks]);
 
-  return (
+  return(
 
     <AppContext.Provider
+
       value={{
+
         health,
+
         setHealth,
 
-        notes,
-        setNotes,
+        ccny,
+
+        setCcny,
+
+        adventure,
+
+        setAdventure,
+
+        usa,
+
+        setUsa,
 
         tasks,
-        setTasks,
+
+        toggleTask,
+
+        addTask,
+
       }}
+
     >
 
       {children}
@@ -127,6 +302,8 @@ export function AppProvider({ children }) {
 
 }
 
-export function useApp() {
+export function useApp(){
+
   return useContext(AppContext);
+
 }

@@ -1,63 +1,117 @@
 import {
+
   Heart,
+
   GraduationCap,
+
   BriefcaseBusiness,
+
   Mountain,
+
   Flag,
+
   Settings,
+
 } from "lucide-react";
 
-import colors from "../styles/colors";
+const dashboardModules=[
 
-const dashboardModules = [
   {
-    id: "health",
-    title: "Health",
-    icon: Heart,
-    accent: colors.health,
-    route: "/health",
-    valueType: "health",
+
+    id:1,
+
+    title:"Health",
+
+    icon:Heart,
+
+    accent:"#EF4444",
+
+    route:"/health",
+
+    valueType:"health",
+
   },
+
   {
-    id: "ccny",
-    title: "CCNY",
-    icon: GraduationCap,
-    accent: colors.ccny,
-    route: "/ccny",
-    valueType: "ccny",
+
+    id:2,
+
+    title:"CCNY",
+
+    icon:GraduationCap,
+
+    accent:"#3B82F6",
+
+    route:"/ccny",
+
+    valueType:"ccny",
+
   },
+
   {
-    id: "work",
-    title: "Work",
-    icon: BriefcaseBusiness,
-    accent: colors.work,
-    route: "/work",
-    valueType: "work",
+
+    id:3,
+
+    title:"Work",
+
+    icon:BriefcaseBusiness,
+
+    accent:"#F59E0B",
+
+    route:"/work",
+
+    valueType:"work",
+
   },
+
   {
-    id: "adventure",
-    title: "Adventure",
-    icon: Mountain,
-    accent: colors.adventure,
-    route: "/adventure",
-    valueType: "adventure",
+
+    id:4,
+
+    title:"Adventure",
+
+    icon:Mountain,
+
+    accent:"#22C55E",
+
+    route:"/adventure",
+
+    valueType:"adventure",
+
   },
+
   {
-    id: "usa",
-    title: "USA Life",
-    icon: Flag,
-    accent: colors.usa,
-    route: "/usa",
-    valueType: "usa",
+
+    id:5,
+
+    title:"USA Life",
+
+    icon:Flag,
+
+    accent:"#06B6D4",
+
+    route:"/usa",
+
+    valueType:"usa",
+
   },
+
   {
-    id: "settings",
-    title: "Settings",
-    icon: Settings,
-    accent: colors.settings,
-    route: "/settings",
-    valueType: "settings",
+
+    id:6,
+
+    title:"Settings",
+
+    icon:Settings,
+
+    accent:"#8B5CF6",
+
+    route:"/settings",
+
+    valueType:"settings",
+
   },
+
 ];
 
 export default dashboardModules;

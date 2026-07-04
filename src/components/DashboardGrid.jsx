@@ -1,157 +1,208 @@
+import "./DashboardGrid.css";
 import DashboardTile from "./DashboardTile";
 import dashboardModules from "../constants/dashboard";
 import { useApp } from "../context/AppContext";
 
 function DashboardGrid() {
-  const { health } = useApp();
 
-  const getTileProps = (module) => {
-    switch (module.valueType) {
+  const { health, ccny, adventure, usa } = useApp();
+
+  const getData = (type) => {
+
+    switch (type) {
+
       case "health":
+
         return {
+
           value: `${health.weight} kg`,
-          subtitle: "Current Weight",
+
+          subtitle: "Fitness Dashboard",
+
           status: "Healthy",
+
           details: [
-            {
-              label: "Workout",
-              value: health.workout,
-            },
-            {
-              label: "Water",
-              value: `${health.water} L`,
-            },
-            {
-              label: "Goal",
-              value: "Fat Loss",
-            },
+
+            { label: "Workout", value: health.workout },
+
+            { label: "Water", value: `${health.water}/${health.waterGoal}L` },
+
+            { label: "Steps", value: health.steps.toLocaleString() },
+
           ],
+
         };
 
       case "ccny":
+
         return {
+
           value: "Fall 2026",
+
           subtitle: "MS Architecture",
+
           status: "Preparing",
+
           details: [
-            {
-              label: "Status",
-              value: "Admitted",
-            },
-            {
-              label: "Visa",
-              value: "F-1 COS",
-            },
-            {
-              label: "Credits",
-              value: "12",
-            },
+
+            { label: "Visa", value: "F-1 COS" },
+
+            { label: "Credits", value: "12" },
+
+            { label: "Status", value: "Admitted" },
+
           ],
+
         };
 
       case "work":
+
         return {
+
           value: "3",
-          subtitle: "Active Projects",
+
+          subtitle: "Projects",
+
           status: "Busy",
+
           details: [
-            {
-              label: "Office",
-              value: "Interior Cafe",
-            },
-            {
-              label: "Meetings",
-              value: "2",
-            },
-            {
-              label: "Priority",
-              value: "High",
-            },
+
+            { label: "Meetings", value: "2" },
+
+            { label: "Priority", value: "High" },
+
+            { label: "Studio", value: "ICS" },
+
           ],
+
         };
 
       case "adventure":
+
         return {
-          value: "Next Trip",
-          subtitle: "Camping",
-          status: "Ready",
+
+          value: adventure.nextTrip,
+
+          subtitle: "Travel",
+
+          status: "Planning",
+
           details: [
-            {
-              label: "Location",
-              value: "Adirondacks",
-            },
-            {
-              label: "Gear",
-              value: "80%",
-            },
-            {
-              label: "Budget",
-              value: "$250",
-            },
+
+            { label: "Budget", value: `$${adventure.budget}` },
+
+            { label: "Camping", value: adventure.campingNights },
+
+            { label: "Treks", value: adventure.totalHikes },
+
           ],
+
         };
 
       case "usa":
+
         return {
-          value: "USA Life",
-          subtitle: "Daily Living",
-          status: "Good",
+
+          value: usa.city,
+
+          subtitle: "Daily Life",
+
+          status: "Growing",
+
           details: [
-            {
-              label: "Insurance",
-              value: "Active",
-            },
-            {
-              label: "Bills",
-              value: "2 Due",
-            },
-            {
-              label: "DMV",
-              value: "Pending",
-            },
+
+            { label: "Visa", value: usa.visa },
+
+            { label: "State", value: usa.state },
+
+            { label: "Gym", value: usa.gym ? "Active" : "Inactive" },
+
           ],
+
         };
 
       case "settings":
+
         return {
-          value: "System",
+
+          value: "v1.0",
+
           subtitle: "Preferences",
-          status: "Updated",
+
+          status: "Stable",
+
           details: [
-            {
-              label: "Theme",
-              value: "Dark",
-            },
-            {
-              label: "Version",
-              value: "3.0",
-            },
-            {
-              label: "Backup",
-              value: "Soon",
-            },
+
+            { label: "Theme", value: "Dark" },
+
+            { label: "Storage", value: "Local" },
+
+            { label: "Sync", value: "Soon" },
+
           ],
+
         };
 
       default:
-        return {};
+
+        return {
+
+          value: "",
+
+          subtitle: "",
+
+          status: "",
+
+          details: [],
+
+        };
+
     }
+
   };
 
   return (
-    <div className="dashboard-grid">
-      {dashboardModules.map((module) => (
-        <DashboardTile
-          key={module.id}
-          icon={module.icon}
-          title={module.title}
-          accent={module.accent}
-          link={module.route}
-          {...getTileProps(module)}
-        />
-      ))}
-    </div>
+
+    <section className="dashboard-section">
+
+      <div className="section-title">
+
+        Life Modules
+
+      </div>
+
+      <div className="dashboard-grid">
+
+        {
+
+          dashboardModules.map(module => (
+
+            <DashboardTile
+
+              key={module.id}
+
+              icon={module.icon}
+
+              title={module.title}
+
+              accent={module.accent}
+
+              link={module.route}
+
+              {...getData(module.valueType)}
+
+            />
+
+          ))
+
+        }
+
+      </div>
+
+    </section>
+
   );
+
 }
 
 export default DashboardGrid;

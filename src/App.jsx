@@ -1,10 +1,4 @@
-import "./App.css";
-
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
 import Health from "./pages/Health";
@@ -14,48 +8,84 @@ import Adventure from "./pages/Adventure";
 import USALife from "./pages/USALife";
 import Settings from "./pages/Settings";
 
+import { AppProvider } from "./context/AppContext";
+
+import "./App.css";
+
 function App() {
+
   return (
-    <BrowserRouter>
 
-      <Routes>
+    <AppProvider>
 
-        <Route path="/" element={<Home />} />
+      <BrowserRouter>
 
-        <Route
-          path="/health"
-          element={<Health />}
-        />
+        <Routes>
 
-        <Route
-          path="/ccny"
-          element={<CCNY />}
-        />
+          <Route
 
-        <Route
-          path="/work"
-          element={<Work />}
-        />
+            path="/"
 
-        <Route
-          path="/adventure"
-          element={<Adventure />}
-        />
+            element={<Home />}
 
-        <Route
-          path="/usa"
-          element={<USALife />}
-        />
+          />
 
-        <Route
-          path="/settings"
-          element={<Settings />}
-        />
+          <Route
 
-      </Routes>
+            path="/health"
 
-    </BrowserRouter>
+            element={<Health />}
+
+          />
+
+          <Route
+
+            path="/ccny"
+
+            element={<CCNY />}
+
+          />
+
+          <Route
+
+            path="/work"
+
+            element={<Work />}
+
+          />
+
+          <Route
+
+            path="/adventure"
+
+            element={<Adventure />}
+
+          />
+
+          <Route
+
+            path="/usa"
+
+            element={<USALife />}
+
+          />
+
+          <Route
+
+            path="/settings"
+
+            element={<Settings />}
+
+          />
+
+        </Routes>
+
+      </BrowserRouter>
+
+    </AppProvider>
+
   );
+
 }
 
 export default App;
